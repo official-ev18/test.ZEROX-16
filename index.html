@@ -1,768 +1,573 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>The Zerox Game Studios</title>
-  <meta name="description" content="The Zerox Game Studios is an independent game studio. Home of SilentGears.">
-  <link rel="icon" href="https://cdn.imgurl.ir/uploads/b18142_Negar_1789379626960.png">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZEROX GAME STUDIOS</title>
+<link rel="icon" href="logo.jpg" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Ardekan:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#0b0e13;          /* black shadow */
+  --slate:#121820;        /* logo background */
+  --panel:#18202b;
+  --panel-2:#1f2936;
+  --white:#f7f8fa;
+  --muted:#8b96a5;
+  --line:rgba(255,255,255,.08);
+  --vine:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.4'><path d='M-20 120 C120 60 200 220 320 160 S520 60 640 140'/><path d='M-20 300 C100 260 180 380 300 330 S500 260 640 330'/><path d='M40 -20 C90 120 60 200 140 300 S200 520 170 640'/><path d='M380 -20 C340 90 420 170 380 280 S330 470 400 640'/><path d='M500 -20 C470 80 560 160 520 300 S470 480 560 640'/><path d='M-20 500 C120 460 210 560 330 520 S520 440 640 500'/></svg>");
+  --radius:18px;
+  --shadow:6px 6px 0 var(--ink);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --ink:#0b0e13; --slate:#e9edf2; --panel:#ffffff; --panel-2:#f1f4f8;
+  --white:#0f141b; --muted:#5b6674; --line:rgba(0,0,0,.09);
+  --vine:none; color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Estedad',Tahoma,sans-serif;
+  background:var(--slate) var(--vine) fixed;
+  color:var(--white);direction:rtl;min-height:100vh;overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none}
+::selection{background:var(--white);color:var(--ink)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:#2a3543;border:2px solid var(--ink)}
+::-webkit-scrollbar-thumb:hover{background:var(--white)}
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 22px}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+/* ---------- HEADER ---------- */
+header{position:sticky;top:0;z-index:50;background:var(--ink);border-bottom:2px solid var(--white)}
+.bar{max-width:1320px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand img{width:46px;height:46px;object-fit:cover;border:2px solid var(--white);box-shadow:3px 3px 0 var(--white);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.brand:hover img{transform:translate(-2px,-2px) rotate(-4deg)}
+.brand-name{line-height:1.1}
+.brand-name b{display:block;font-family:'Ardekan',sans-serif;font-size:1.1rem;letter-spacing:1.5px;text-transform:uppercase}
+.brand-name small{font-size:.66rem;color:var(--muted);letter-spacing:3px;font-weight:700}
+nav{display:flex;gap:2px}
+nav button{
+  padding:10px 16px;font-weight:700;font-size:.9rem;color:var(--muted);
+  border:2px solid transparent;transition:all .2s;white-space:nowrap;
+}
+nav button:hover{color:var(--white);border-color:var(--line)}
+nav button.on{color:var(--ink);background:var(--white);box-shadow:3px 3px 0 #000;border-color:var(--white)}
+.tools{display:flex;gap:8px}
+.icon-btn{
+  width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--white);
+  background:var(--ink);color:var(--white);transition:all .2s;
+}
+.icon-btn:hover{background:var(--white);color:var(--ink);box-shadow:3px 3px 0 #000}
+.menu-btn{display:none}
 
-  <style>
-    :root {
-      --bg: #efe9dc;
-      --surface: #f8f5ee;
-      --surface-2: #e4dccb;
-      --border: #1b1a17;
-      --text: #1b1a17;
-      --muted: #4a463d;
-      --dim: #7a7466;
-      --yellow: #f5a623;
-      --blue: #1e5bd8;
-      --red: #e8452c;
-      --font-display: 'Anton', 'Impact', sans-serif;
-      --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
-      --max: 1200px;
-    }
+/* ---------- PAGES ---------- */
+.page{display:none;padding:36px 0 90px;animation:in .45s cubic-bezier(.2,.8,.2,1)}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-body);
-      font-size: 16px;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-    body::before {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image: radial-gradient(rgba(27,26,23,.06) 1px, transparent 1.2px);
-      background-size: 5px 5px;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
-    [hidden] { display: none !important; }
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:500px;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:44px;border:2px solid var(--white);box-shadow:10px 10px 0 var(--ink);
+  background:var(--ink);overflow:hidden;cursor:pointer;color:var(--white);
+}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) contrast(1.1);opacity:.55;transform:scale(1.04);transition:transform 6s linear}
+.hero:hover .hero-bg img{transform:scale(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 8%,rgba(11,14,19,.35) 60%,rgba(11,14,19,.1))}
+.hero>*:not(.hero-bg){position:relative;z-index:1}
+.label{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:var(--white);color:var(--ink);font-weight:800;font-size:.78rem;width:fit-content;box-shadow:3px 3px 0 #000}
+.hero h1{font-family:'Ardekan',sans-serif;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.15;margin:18px 0 12px;max-width:760px;text-transform:uppercase}
+.hero p{max-width:580px;color:#c9d1db;line-height:1.9}
+.hero-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;font-weight:800;border:2px solid var(--white);transition:all .2s}
+.btn-solid{background:var(--white);color:var(--ink);box-shadow:4px 4px 0 #000}
+.btn-solid:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.btn-ghost{background:transparent;color:var(--white)}
+.btn-ghost:hover{background:var(--white);color:var(--ink)}
+.hero-dots{position:absolute;left:44px;top:28px;display:flex;gap:6px;z-index:2}
+.hero-dots span{width:24px;height:6px;background:rgba(255,255,255,.25);cursor:pointer;transition:all .3s}
+.hero-dots span.on{background:var(--white);width:44px}
 
-    /* ---------- HEADER ---------- */
-    header.site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(239,233,220,.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--border);
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-    }
-    .brand img { height: 46px; width: auto; }
-    nav ul { display: flex; gap: 10px; list-style: none; }
-    nav a {
-      font-size: .9rem;
-      font-weight: 600;
-      color: var(--text);
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      padding: 6px 16px;
-      background: var(--surface);
-      transition: background .2s, color .2s;
-    }
-    nav a:hover { background: var(--text); color: var(--bg); }
-    .menu-btn {
-      display: none;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      color: var(--text);
-      padding: 8px 16px;
-      font: inherit;
-      font-weight: 600;
-      font-size: .85rem;
-      cursor: pointer;
-    }
+/* ---------- SECTION HEAD ---------- */
+.sec{display:flex;align-items:center;justify-content:space-between;margin:60px 0 24px;gap:12px;border-bottom:2px solid var(--white);padding-bottom:12px}
+.sec h2{font-family:'Ardekan',sans-serif;font-size:1.5rem;text-transform:uppercase;letter-spacing:1px}
+.sec span{color:var(--muted);font-size:.85rem;font-weight:700}
 
-    /* ---------- SHARED ---------- */
-    section { padding: 96px 0; border-bottom: 2px solid var(--border); position: relative; z-index: 1; }
+/* ---------- VIDEO CARDS ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px 22px}
+.vcard{cursor:pointer;border:2px solid var(--white);background:var(--ink);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;animation:in .5s both;animation-delay:var(--d,0s)}
+.vcard:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--white)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:2px solid var(--white);background:var(--panel)}
+.thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3);transition:transform .5s,filter .4s}
+.vcard:hover .thumb img{transform:scale(1.06);filter:grayscale(0)}
+.play{position:absolute;inset:0;margin:auto;width:54px;height:54px;background:var(--white);color:var(--ink);display:grid;place-items:center;opacity:0;transform:scale(.7);transition:all .3s;box-shadow:4px 4px 0 #000;z-index:2}
+.vcard:hover .play{opacity:1;transform:scale(1)}
+.dur{position:absolute;left:10px;bottom:10px;background:var(--ink);color:var(--white);font-size:.75rem;padding:3px 8px;font-weight:700;z-index:2;border:1px solid var(--white)}
+.rate{position:absolute;right:10px;top:10px;background:var(--white);color:var(--ink);font-size:.75rem;padding:3px 8px;font-weight:800;z-index:2}
+.vmeta{display:flex;gap:12px;padding:14px;align-items:flex-start}
+.avatar{width:38px;height:38px;flex:none;display:grid;place-items:center;background:var(--white);color:var(--ink);font-family:'Ardekan',sans-serif;font-weight:700;box-shadow:3px 3px 0 #000}
+.vmeta h3{font-size:.98rem;line-height:1.6;font-weight:700}
+.vmeta p{font-size:.78rem;color:var(--muted);margin-top:2px;font-weight:600;letter-spacing:.5px}
 
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+/* ---------- WATCH ---------- */
+.back{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;font-weight:800;border:2px solid var(--white);padding:8px 14px;box-shadow:3px 3px 0 #000}
+.back:hover{background:var(--white);color:var(--ink)}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:start}
+.player{position:relative;aspect-ratio:16/9;background:#000;border:2px solid var(--white);box-shadow:var(--shadow)}
+.player iframe{width:100%;height:100%;border:0}
+.watch h1{font-family:'Ardekan',sans-serif;font-size:1.5rem;margin:24px 0 12px;line-height:1.5}
+.watch-meta{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:2px solid var(--white);font-weight:700;font-size:.85rem}
+.chip i{color:var(--muted)}
+.desc{margin-top:18px;background:var(--panel);border:2px solid var(--white);box-shadow:var(--shadow);padding:20px 22px;white-space:pre-line;line-height:2;max-height:120px;overflow:hidden;position:relative}
+.desc.open{max-height:1200px}
+.desc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,var(--panel));transition:opacity .3s}
+.desc.open::after{opacity:0}
+.more{margin-top:12px;font-weight:800;border-bottom:2px solid var(--white)}
+.side h4{font-family:'Ardekan',sans-serif;font-size:1.05rem;margin-bottom:14px;text-transform:uppercase}
+.mini{display:flex;gap:12px;padding:10px;border:2px solid transparent;cursor:pointer;margin-bottom:8px;transition:all .2s}
+.mini:hover{border-color:var(--white);background:var(--panel)}
+.mini img{width:132px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--white);flex:none}
+.mini b{font-size:.9rem;line-height:1.6;display:block}
+.mini small{color:var(--muted);font-size:.76rem;font-weight:700}
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 26px;
-      font-size: .95rem;
-      font-weight: 600;
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      transition: background .2s, color .2s, transform .15s;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--text); color: var(--bg); }
-    .btn-primary:hover { background: var(--red); color: var(--surface); border-color: var(--border); }
-    .btn-outline { background: var(--surface); color: var(--text); }
-    .btn-outline:hover { background: var(--yellow); color: var(--text); }
+/* ---------- SEARCH ---------- */
+.search-box{position:relative;max-width:720px;margin:0 auto 32px}
+.search-box input{width:100%;padding:18px 56px 18px 22px;background:var(--ink);color:var(--white);border:2px solid var(--white);box-shadow:var(--shadow);font:inherit;font-size:1rem;outline:none}
+.search-box input:focus{box-shadow:6px 6px 0 var(--white)}
+.search-box i{position:absolute;right:20px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted);font-weight:700}
+.empty i{font-size:2rem;color:var(--white);margin-bottom:12px;display:block}
 
-    .label {
-      display: inline-block;
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--text);
-      background: var(--yellow);
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      padding: 4px 14px;
-      margin-bottom: 20px;
-    }
+/* ---------- ABOUT ---------- */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.box{background:var(--ink);border:2px solid var(--white);box-shadow:var(--shadow);padding:30px}
+.box h3{font-family:'Ardekan',sans-serif;font-size:1.4rem;margin-bottom:12px;text-transform:uppercase}
+.box p{color:#aab4c1;line-height:2}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.socials a{display:flex;align-items:center;gap:9px;padding:10px 14px;border:2px solid var(--white);font-weight:800;font-size:.88rem;transition:all .2s}
+.socials a:hover{background:var(--white);color:var(--ink);box-shadow:3px 3px 0 #000}
+footer{position:relative;z-index:1;text-align:center;padding:28px;color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:2px;border-top:2px solid var(--white);background:var(--ink)}
 
-    .section-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 44px;
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 14px;
-    }
-    .section-title h2 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(2.6rem, 5.5vw, 4rem);
-      line-height: 1;
-      letter-spacing: .01em;
-      text-transform: uppercase;
-    }
-    .section-title a {
-      font-size: .92rem;
-      font-weight: 600;
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      padding: 6px 16px;
-      background: var(--surface);
-      transition: background .2s;
-    }
-    .section-title a:hover { background: var(--blue); color: var(--surface); }
+/* ---------- DRAWER ---------- */
+.drawer{position:fixed;inset:0;z-index:100;display:none}
+.drawer.on{display:block}
+.drawer .veil{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.drawer .panel{position:absolute;top:0;right:0;height:100%;width:min(290px,85vw);background:var(--ink);border-left:2px solid var(--white);padding:24px;display:flex;flex-direction:column;gap:8px;animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(100%)}to{transform:none}}
+.drawer .panel button{padding:14px;border:2px solid transparent;text-align:right;font-weight:800;display:flex;gap:12px;align-items:center}
+.drawer .panel button:hover{border-color:var(--line)}
+.drawer .panel button.on{background:var(--white);color:var(--ink);box-shadow:3px 3px 0 #000}
 
-    .specs { list-style: none; border-top: 2px solid var(--border); }
-    .specs li {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: .95rem;
-    }
-    .specs span:first-child { color: var(--dim); }
-    .specs span:last-child { text-align: right; font-weight: 600; }
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px){
+  nav{display:none}.menu-btn{display:grid}
+  .watch,  }
+@media (max-width:600px){
+  .brand-name small{display:none}
+  .hero{min-height:420px;padding:24px}
+  .hero-dots{left:24px}
+    .grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .vmeta{padding:10px}
+  .vmeta h3{font-size:.85rem}
+  .mini img{width:110px}
+}
 
-    /* =====================================================
-       HOME PAGE
-       ===================================================== */
-    .hero {
-      position: relative;
-      border-bottom: 2px solid var(--border);
-      background: var(--bg);
-      overflow: hidden;
-    }
-    .hero-img {
-      position: absolute;
-      inset: 0;
-      background: url('https://cdn.imgurl.ir/uploads/x571205_Negar_1788480643884.png') center / cover no-repeat;
-      opacity: .25;
-      mix-blend-mode: multiply;
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: 0; top: 0; bottom: 0;
-      width: 38%;
-      background: linear-gradient(90deg, transparent, rgba(30,91,216,.25));
-      pointer-events: none;
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      padding: 120px 0 110px;
-      max-width: 760px;
-    }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(3.6rem, 9vw, 7rem);
-      line-height: .92;
-      letter-spacing: .01em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-    .hero p { color: var(--muted); font-size: 1.12rem; font-weight: 500; max-width: 520px; margin-bottom: 34px; }
-
-    .feature {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      border: 2px solid var(--border);
-      border-radius: 36px;
-      background: var(--surface);
-      overflow: hidden;
-    }
-    .feature-media {
-      position: relative;
-      min-height: 420px;
-      background: url('https://cdn.imgurl.ir/uploads/k51183_Negar_1788164380627.jpg') center / cover no-repeat;
-      border-right: 2px solid var(--border);
-    }
-    .feature-info { padding: 44px; display: flex; flex-direction: column; }
-    .status {
-      align-self: flex-start;
-      font-size: .78rem;
-      font-weight: 600;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      background: var(--yellow);
-      color: var(--text);
-      padding: 4px 12px;
-      margin-bottom: 22px;
-    }
-    .feature-info h3 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 4.2rem;
-      line-height: .95;
-      letter-spacing: .01em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .feature-info h3 a:hover { color: var(--red); }
-    .feature-info > p { color: var(--muted); margin-bottom: 28px; }
-    .feature-info .specs { margin-bottom: 30px; }
-    .feature-info .actions { margin-top: auto; }
-
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
-    .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 30px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .card-thumb {
-      aspect-ratio: 16 / 10;
-      background: var(--surface-2);
-      border-bottom: 2px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-display);
-      font-size: 2.2rem;
-      letter-spacing: .04em;
-      color: var(--muted);
-    }
-    .card-thumb.has-img { background: url('https://cdn.imgurl.ir/uploads/z306107_Negar_1788157838729.jpg') center / cover no-repeat; }
-    .card-body { padding: 22px 24px 26px; flex: 1; display: flex; flex-direction: column; }
-    .card-body h4 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 2.2rem;
-      letter-spacing: .01em;
-      text-transform: uppercase;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    .card-body p { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
-    .card-body .tag {
-      margin-top: auto;
-      align-self: flex-start;
-      font-size: .78rem;
-      font-weight: 600;
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      padding: 2px 12px;
-      background: var(--yellow);
-    }
-
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .about-grid p { color: var(--muted); font-size: 1.08rem; margin-bottom: 18px; }
-    .values { display: grid; gap: 14px; }
-    .value {
-      display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 16px;
-      padding: 22px 24px;
-      border: 2px solid var(--border);
-      border-radius: 30px;
-      background: var(--surface);
-      align-items: center;
-    }
-    .value:nth-child(1) { box-shadow: inset 8px 0 0 var(--yellow); }
-    .value:nth-child(2) { box-shadow: inset 8px 0 0 var(--blue); }
-    .value:nth-child(3) { box-shadow: inset 8px 0 0 var(--red); }
-    .value .num { font-family: var(--font-display); font-size: 1.8rem; color: var(--text); letter-spacing: .03em; }
-    .value h5 { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; }
-    .value p { color: var(--muted); font-size: .95rem; }
-
-    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .gallery img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border: 2px solid var(--border);
-      border-radius: 28px;
-    }
-
-    .contact-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .contact-row a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 24px 26px;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 40px;
-      transition: background .2s, transform .15s;
-    }
-    .contact-row a:nth-child(1):hover { background: var(--yellow); }
-    .contact-row a:nth-child(2):hover { background: var(--red); color: var(--surface); }
-    .contact-row a:nth-child(3):hover { background: var(--blue); color: var(--surface); }
-    .contact-row a:hover { transform: translateY(-2px); }
-    .contact-row .left { display: flex; align-items: center; gap: 14px; }
-    .contact-row i { font-size: 1.4rem; }
-    .contact-row strong { font-weight: 800; display: block; font-size: 1rem; }
-    .contact-row small { opacity: .75; font-size: .82rem; }
-    .contact-row .arrow { transition: transform .2s; }
-    .contact-row a:hover .arrow { transform: translateX(4px); }
-
-    /* =====================================================
-       SILENTGEARS PAGE (route: #silentgears)
-       ===================================================== */
-    .crumb { padding: 22px 0 0; font-size: .88rem; color: var(--muted); font-weight: 500; }
-    .crumb a { border-bottom: 2px solid var(--border); }
-    .crumb a:hover { color: var(--red); border-color: var(--red); }
-
-    .game-hero {
-      position: relative;
-      margin-top: 28px;
-      border: 2px solid var(--border);
-      border-radius: 36px;
-      background: var(--surface);
-      min-height: 480px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-    .game-hero-img {
-      position: absolute;
-      inset: 0;
-      background: url('https://cdn.imgurl.ir/uploads/k51183_Negar_1788164380627.jpg') center / cover no-repeat;
-      opacity: .6;
-    }
-    .game-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(239,233,220,0) 0%, rgba(239,233,220,.95) 100%);
-    }
-    .game-hero-inner { position: relative; z-index: 1; padding: 60px 48px 56px; max-width: 760px; }
-    .game-hero .status { margin-bottom: 20px; }
-    .game-hero h1 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: clamp(4.4rem, 11vw, 8rem);
-      line-height: .9;
-      letter-spacing: .01em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .game-hero p { color: var(--muted); font-size: 1.12rem; font-weight: 500; max-width: 560px; margin-bottom: 30px; }
-
-    .about-game { display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: start; }
-    .about-game p { color: var(--muted); font-size: 1.08rem; margin-bottom: 18px; }
-
-    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .feature-card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 30px;
-      padding: 30px 26px;
-    }
-    .feature-card:nth-child(1) { background: var(--yellow); }
-    .feature-card:nth-child(2) { background: var(--surface); }
-    .feature-card:nth-child(3) { background: var(--blue); color: var(--surface); }
-    .feature-card:nth-child(3) p { color: var(--surface); }
-    .feature-card .num {
-      font-family: var(--font-display);
-      font-size: 1.8rem;
-      letter-spacing: .03em;
-      display: block;
-      margin-bottom: 12px;
-    }
-    .feature-card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; }
-    .feature-card p { color: var(--muted); font-size: .95rem; }
-
-    .cta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 30px;
-      flex-wrap: wrap;
-      padding: 40px;
-      background: var(--red);
-      color: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 36px;
-    }
-    .cta h2 {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 3rem;
-      letter-spacing: .01em;
-      text-transform: uppercase;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-    .cta p { color: var(--surface); }
-    .cta .btn-primary { background: var(--text); color: var(--surface); }
-    .cta .btn-primary:hover { background: var(--surface); color: var(--text); }
-    .cta .btn-outline { background: var(--surface); }
-
-    /* ---------- FOOTER ---------- */
-    footer { padding: 36px 0; border-top: 2px solid var(--border); position: relative; z-index: 1; }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: .9rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-    .footer-social { display: flex; gap: 12px; }
-    .footer-social a {
-      width: 42px; height: 42px;
-      display: grid; place-items: center;
-      border: 2px solid var(--border);
-      border-radius: 50%;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1.05rem;
-      transition: background .2s;
-    }
-    .footer-social a:hover { background: var(--yellow); }
-
-    /* ---------- RESPONSIVE ---------- */
-    @media (max-width: 960px) {
-      .feature { grid-template-columns: 1fr; }
-      .feature-media { min-height: 300px; border-right: 0; border-bottom: 2px solid var(--border); }
-      .cards { grid-template-columns: 1fr 1fr; }
-      .about-grid, .about-game { grid-template-columns: 1fr; gap: 40px; }
-      .features { grid-template-columns: 1fr; }
-      .contact-row { grid-template-columns: 1fr; }
-      nav { display: none; }
-      nav.open { display: block; position: absolute; top: 72px; left: 0; right: 0; background: var(--bg); border-bottom: 2px solid var(--border); padding: 20px 24px; }
-      nav.open ul { flex-direction: column; gap: 12px; align-items: flex-start; }
-      .menu-btn { display: block; }
-    }
-
-    @media (max-width: 640px) {
-      section { padding: 72px 0; }
-      .cards, .gallery { grid-template-columns: 1fr; }
-      .feature-info { padding: 28px; }
-      .feature-info h3 { font-size: 3.2rem; }
-      .hero-inner { padding: 90px 0 80px; }
-      .game-hero-inner { padding: 40px 24px; }
-      .cta { padding: 28px; }
-    }
-
-    /* Motion: subtle fades only */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .hero .label   { animation: fadeUp .7s ease both; }
-    .hero h1       { animation: fadeUp .8s .1s ease both; }
-    .hero p        { animation: fadeUp .8s .2s ease both; }
-    .hero .actions { animation: fadeUp .8s .3s ease both; }
-
-    .reveal { opacity: 0; transition: opacity .7s ease; }
-    .reveal.in { opacity: 1; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero .label, .hero h1, .hero p, .hero .actions { animation: none; }
-      .reveal { opacity: 1; transition: none; }
-    }
-  </style>
+/* ---------- COMMENTS & AUTH ---------- */
+.comments{margin-top:34px}
+.comments h3{font-family:'Ardekan',sans-serif;font-size:1.3rem;text-transform:uppercase;border-bottom:2px solid var(--white);padding-bottom:10px;margin-bottom:18px}
+.who{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:2px solid var(--white);margin-bottom:14px;font-weight:700;font-size:.9rem}
+.btn-sm{padding:8px 14px;border:2px solid var(--white);font-weight:800;font-size:.85rem;background:var(--white);color:var(--ink);box-shadow:3px 3px 0 #000}
+.btn-sm:hover{transform:translate(-1px,-1px)}
+.cform textarea,.modal input{width:100%;background:var(--ink);color:var(--white);border:2px solid var(--white);padding:14px;font:inherit;outline:none;resize:vertical}
+.cform textarea{min-height:90px;box-shadow:var(--shadow)}
+.cform textarea:focus,.modal input:focus{box-shadow:6px 6px 0 var(--white)}
+.cform .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
+.cform small{color:var(--muted);font-weight:700}
+.cform button:disabled{opacity:.4;cursor:not-allowed}
+.clist{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.c{border:2px solid var(--white);padding:14px 16px;background:var(--ink);animation:in .4s both}
+.c .top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.c .av{width:32px;height:32px;display:grid;place-items:center;background:var(--white);color:var(--ink);font-family:'Ardekan',sans-serif;font-weight:700;font-size:.9rem}
+.c b{font-size:.92rem}
+.c small{color:var(--muted);font-size:.75rem;font-weight:700;margin-right:auto}
+.c p{line-height:1.9;color:#cdd5df;white-space:pre-wrap;word-break:break-word}
+.note{padding:18px;border:2px dashed var(--muted);color:var(--muted);font-weight:700;text-align:center}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.on{display:flex}
+.modal{width:min(420px,100%);background:var(--ink);border:2px solid var(--white);box-shadow:10px 10px 0 var(--white);padding:28px;display:flex;flex-direction:column;gap:14px;animation:in .3s both}
+.modal h3{font-family:'Ardekan',sans-serif;font-size:1.3rem;text-transform:uppercase}
+.modal p{color:var(--muted);font-size:.85rem;line-height:1.8}
+.modal .actions{display:flex;gap:10px;justify-content:flex-end}
+.modal .msg{font-weight:700;font-size:.85rem;min-height:1.2em}
+.modal .msg.err{color:#ff6b6b}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="#" class="brand"><img src="https://cdn.imagetourls.com/uploads/tyImg/q6XdVsoh.png" alt="The Zerox Game Studios"></a>
-      <nav id="nav">
-        <ul>
-          <li><a href="#games">Games</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#silentgears">Gallery</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
-    </div>
-  </header>
-
-  <main>
-
-    <!-- ===================== HOME PAGE ===================== -->
-    <div id="home">
-
-      <div class="hero">
-        <div class="hero-img"></div>
-        <div class="wrap">
-          <div class="hero-inner">
-            <span class="label">Independent game studio</span>
-            <h1>Games built<br>in the dark</h1>
-            <p>The Zerox Game Studios makes atmospheric, story-first games about machines, memory and the quiet spaces in between.</p>
-            <div class="actions">
-              <a href="#games" class="btn btn-primary">View our games</a>
-              <a href="#contact" class="btn btn-outline">Contact us</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <section id="games">
-        <div class="wrap">
-          <div class="section-title">
-            <h2>Featured</h2>
-            <a href="https://www.youtube.com/@Zerox_game_studios" target="_blank" rel="noopener">Watch trailers on YouTube</a>
-          </div>
-
-          <article class="feature">
-            <div class="feature-media" role="img" aria-label="SilentGears key art"></div>
-            <div class="feature-info">
-              <span class="status">In development</span>
-              <h3><a href="#silentgears">SilentGears</a></h3>
-              <p>Our flagship project. Explore a quiet world of gears, wires and machinery that keeps running long after everyone has gone.</p>
-              <ul class="specs">
-                <li><span>Platform</span><span>PC</span></li>
-                <li><span>Genre</span><span>Atmospheric exploration</span></li>
-                <li><span>Release</span><span>To be announced</span></li>
-              </ul>
-              <div class="actions">
-                <a href="#silentgears" class="btn btn-primary">View SilentGears</a>
-                <a href="https://t.me/ZEROX_GAME_STUDIOS" target="_blank" rel="noopener" class="btn btn-outline">Follow on Telegram</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="about">
-        <div class="wrap about-grid">
-          <div>
-            <div class="section-title" style="margin-bottom:24px;">
-              <h2>About the studio</h2>
-            </div>
-            <p>The Zerox Game Studios is a small independent team. We focus on storytelling, a consistent visual identity and games that stay on the player's mind after they finish.</p>
-            <p>We work slowly and deliberately. Each project is given the time it needs to become specific, strange and fully its own.</p>
-          </div>
-          <div class="values">
-            <div class="value">
-              <span class="num">01</span>
-              <div><h5>Story first</h5><p>Narratives that linger long after the credits roll.</p></div>
-            </div>
-            <div class="value">
-              <span class="num">02</span>
-              <div><h5>Clear visual identity</h5><p>Lines, shadows and silence define the look of every project.</p></div>
-            </div>
-            <div class="value">
-              <span class="num">03</span>
-              <div><h5>Independent craft</h5><p>Creative freedom with careful attention to detail and to our players.</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="wrap">
-          <div class="section-title"><h2>Get in touch</h2></div>
-          <div class="contact-row">
-            <a href="https://t.me/ZEROX_GAME_STUDIOS" target="_blank" rel="noopener">
-              <span class="left"><i class="fa-brands fa-telegram"></i><span><strong>Telegram</strong><small>Latest updates</small></span></span>
-              <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </a>
-            <a href="https://www.youtube.com/@Zerox_game_studios" target="_blank" rel="noopener">
-              <span class="left"><i class="fa-brands fa-youtube"></i><span><strong>YouTube</strong><small>Trailers and devlogs</small></span></span>
-              <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </a>
-            <a href="https://www.instagram.com/zerox_game_studios" target="_blank" rel="noopener">
-              <span class="left"><i class="fa-brands fa-instagram"></i><span><strong>Instagram</strong><small>Behind the scenes</small></span></span>
-              <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ===================== SILENTGEARS PAGE ===================== -->
-    <div id="silentgears" hidden>
-      <div class="wrap">
-        <div class="crumb"><a href="#">Home</a> / Games / SilentGears</div>
-
-        <div class="game-hero">
-          <div class="game-hero-img"></div>
-          <div class="game-hero-inner">
-            <span class="status">In development</span>
-            <h1>SilentGears</h1>
-            <p>Gears turn in the dark. Explore a quiet machine world and uncover what keeps it running long after everyone has gone.</p>
-            <div class="actions">
-              <a href="https://t.me/ZEROX_GAME_STUDIOS" target="_blank" rel="noopener" class="btn btn-primary">Follow on Telegram</a>
-              <a href="https://www.youtube.com/@Zerox_game_studios" target="_blank" rel="noopener" class="btn btn-outline">Watch on YouTube</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <section>
-        <div class="wrap about-game">
-          <div>
-            <div class="section-title" style="margin-bottom:24px;"><h2>About the game</h2></div>
-            <p>SilentGears is an atmospheric exploration game set in a world of old machinery, tangled wires and dead trees. Nothing here is explained directly. Every gear, cable and abandoned mechanism hints at a story the player has to piece together.</p>
-            <p>The game is built around slow discovery. There is no rush, no timer and no map marker. The goal is to notice details, follow strange sounds and understand the world through its systems.</p>
-          </div>
-          <ul class="specs">
-            <li><span>Platform</span><span>PC</span></li>
-            <li><span>Genre</span><span>Atmospheric exploration</span></li>
-            <li><span>Perspective</span><span>First person</span></li>
-            <li><span>Status</span><span>In development</span></li>
-            <li><span>Release</span><span>To be announced</span></li>
-          </ul>
-        </div>
-      </section>
-
-      <section>
-        <div class="wrap">
-          <div class="section-title"><h2>What to expect</h2></div>
-          <div class="features">
-            <div class="feature-card">
-              <span class="num">01</span>
-              <h3>Quiet exploration</h3>
-              <p>A large, connected world built to be explored at your own pace.</p>
-            </div>
-            <div class="feature-card">
-              <span class="num">02</span>
-              <h3>Mechanical systems</h3>
-              <p>Gears, power lines and pressure valves that interact with each other.</p>
-            </div>
-            <div class="feature-card">
-              <span class="num">03</span>
-              <h3>Hidden story</h3>
-              <p>Fragments of history scattered through the environment, never spelled out.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="wrap">
-          <div class="section-title">
-            <h2>Screenshots</h2>
-            <a href="https://www.instagram.com/zerox_game_studios" target="_blank" rel="noopener">More on Instagram</a>
-          </div>
-          <div class="gallery">
-            <img src="https://cdn.imgurl.ir/uploads/z306107_Negar_1788157838729.jpg" alt="SilentGears screenshot 1">
-            <img src="https://cdn.imgurl.ir/uploads/l79706_Negar_1788163302729.jpg" alt="SilentGears screenshot 2">
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="wrap">
-          <div class="cta">
-            <div>
-              <h2>Stay updated</h2>
-              <p>Follow the studio to get the first news, trailers and release date.</p>
-            </div>
-            <div class="actions">
-              <a href="https://t.me/ZEROX_GAME_STUDIOS" target="_blank" rel="noopener" class="btn btn-primary">Telegram</a>
-              <a href="#contact" class="btn btn-outline">All contacts</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <span>Copyright © <span id="year"></span> Zerox Game Studios. All rights reserved.</span>
-      <div class="footer-social">
-        <a href="https://t.me/ZEROX_GAME_STUDIOS" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-        <a href="https://www.youtube.com/@Zerox_game_studios" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        <a href="https://www.instagram.com/zerox_game_studios" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<header>
+  <div class="bar">
+    <div class="brand" onclick="go('home')">
+      <img src="logo.jpg" alt="Z" />
+      <div class="brand-name">
+        <b>ZEROX GAME STUDIOS</b>
+        <small>STORIES • GAMES</small>
       </div>
     </div>
-  </footer>
+    <nav>
+      <button data-p="home" class="on" onclick="go('home')">خانه</button>
+      <button data-p="videos" onclick="go('videos')">داستان‌ها</button>
+      <button data-p="search" onclick="go('search')">جستجو</button>
+      <button data-p="about" onclick="go('about')">درباره ما</button>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn" title="تغییر حالت" onclick="toggleTheme()"><i class="fas fa-circle-half-stroke" id="themeIcon"></i></button>
+      <button class="icon-btn menu-btn" onclick="drawer(true)"><i class="fas fa-bars"></i></button>
+    </div>
+  </div>
+</header>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+<main class="wrap">
 
-    const nav = document.getElementById('nav');
-    document.getElementById('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  <!-- HOME -->
+  <section class="page on" id="page-home">
+    <div class="hero" onclick="openVideo(videos[heroIdx].id)">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-dots" id="heroDots" onclick="event.stopPropagation()"></div>
+      <span class="label"><i class="fas fa-bolt"></i> جدیدترین داستان</span>
+      <h1 id="heroTitle"></h1>
+      <p id="heroDesc"></p>
+      <div class="hero-actions">
+        <button class="btn btn-solid"><i class="fas fa-play"></i> تماشا کن</button>
+        <button class="btn btn-ghost" onclick="event.stopPropagation();go('videos')"><i class="fas fa-film"></i> همه داستان‌ها</button>
+      </div>
+    </div>
 
-    const home = document.getElementById('home');
-    const game = document.getElementById('silentgears');
+    <div class="sec"><h2>آخرین داستان‌ها</h2><span>هر هفته تازه‌تر</span></div>
+    <div class="grid" id="homeGrid"></div>
 
-    // Hash router: #silentgears shows the game page, anything else shows the home page
-    function route() {
-      const h = location.hash.slice(1);
-      if (h === 'silentgears') {
-        home.hidden = true;
-        game.hidden = false;
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      } else {
-        game.hidden = true;
-        home.hidden = false;
-        if (h) {
-          const target = document.getElementById(h);
-          if (target) target.scrollIntoView({ behavior: 'smooth' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-      }
-    }
+  </section>
 
-    const revealTargets = document.querySelectorAll('.card, .value, .feature, .feature-card, .contact-row a, .gallery img, .cta');
-    revealTargets.forEach(el => el.classList.add('reveal'));
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.15 });
-      revealTargets.forEach(el => io.observe(el));
-    } else {
-      revealTargets.forEach(el => el.classList.add('in'));
-    }
+  <!-- VIDEOS -->
+  <section class="page" id="page-videos">
+    <div class="sec" style="margin-top:0"><h2>همه داستان‌ها</h2><span id="vCount"></span></div>
+    <div class="grid" id="allGrid"></div>
+  </section>
 
-    window.addEventListener('hashchange', route);
-    route();
-  </script>
+  <!-- WATCH -->
+  <section class="page" id="page-watch">
+    <button class="back" onclick="go('videos')"><i class="fas fa-arrow-right"></i> برگشت</button>
+    <div class="watch">
+      <div>
+        <div class="player"><iframe id="frame" allowfullscreen></iframe></div>
+        <h1 id="wTitle"></h1>
+        <div class="watch-meta">
+          <span class="chip"><i class="fas fa-clock"></i><b id="wDur"></b></span>
+          <span class="chip"><i class="fas fa-star"></i><b id="wRate"></b></span>
+          <span class="chip"><i class="fas fa-building"></i>ZEROX GAME STUDIOS</span>
+        </div>
+        <div class="desc" id="wDesc"></div>
+        <button class="more" id="wMore" onclick="toggleDesc()">نمایش بیشتر</button>
+
+        <div class="comments">
+          <h3>نظرات <span id="cCount">۰</span></h3>
+          <div id="who"></div>
+          <form class="cform" id="cForm" onsubmit="postComment(event)">
+            <textarea id="cText" maxlength="500" placeholder="نظرت رو بنویس..."></textarea>
+            <div class="row">
+              <small id="cHint">برای نظر دادن ثبت‌نام کن</small>
+              <button class="btn-sm" id="cBtn" type="submit">ارسال نظر</button>
+            </div>
+          </form>
+          <div class="clist" id="cList"></div>
+        </div>
+      </div>
+      <aside class="side">
+        <h4>ویدیوهای بیشتر</h4>
+        <div id="related"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="page" id="page-search">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input id="q" placeholder="دنبال چی می‌گردی؟" oninput="runSearch(this.value)" autocomplete="off" />
+    </div>
+    <div class="grid" id="sResults"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page" id="page-about">
+    <div class="about">
+      <div class="box">
+        <h3>ZEROX GAME STUDIOS</h3>
+        <p>ما یه استودیوی کوچیک و عاشق بازیه. داستان‌هایی که می‌سازیم، بازی‌هایی که توسعه می‌دیم و لحظه‌هایی که با هم می‌سازیم، همه‌شون اینجا منتشر می‌شن.</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-youtube"></i> یوتیوب</a>
+          <a href="#"><i class="fab fa-instagram"></i> @mohamad_hossein_ev18</a>
+          <a href="#"><i class="fab fa-telegram"></i> @MOHAMAD_HOSSEIN_EV188</a>
+        </div>
+      </div>
+      <div class="box">
+        <h3>تماس با ما</h3>
+        <p>برای همکاری، پیشنهاد یا گزارش باگ، از شبکه‌های اجتماعی پیام بده. همیشه خوشحال می‌شیم از ایده‌هاتون بشنویم.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© ZEROX GAME STUDIOS</footer>
+
+<div class="modal-bg" id="regModal" onclick="if(event.target===this)closeReg()">
+  <form class="modal" onsubmit="register(event)">
+    <h3>ثبت‌نام</h3>
+    <p>اسم و آیدی تلگرامت رو بزن تا نظراتت با اسمت ثبت بشه. آیدی تلگرام اختیاریه.</p>
+    <input id="rName" placeholder="اسمت" maxlength="30" required />
+    <input id="rTg" placeholder="@آیدی_تلگرام (اختیاری)" maxlength="32" />
+    <div class="msg" id="rMsg"></div>
+    <div class="actions">
+      <button type="button" class="btn-sm" style="background:none;color:var(--white)" onclick="closeReg()">انصراف</button>
+      <button class="btn-sm" id="rBtn" type="submit">ثبت‌نام</button>
+    </div>
+  </form>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="veil" onclick="drawer(false)"></div>
+  <div class="panel">
+    <button data-p="home" onclick="go('home')"><i class="fas fa-house"></i> خانه</button>
+    <button data-p="videos" onclick="go('videos')"><i class="fas fa-film"></i> داستان‌ها</button>
+    <button data-p="search" onclick="go('search')"><i class="fas fa-magnifying-glass"></i> جستجو</button>
+    <button data-p="about" onclick="go('about')"><i class="fas fa-circle-info"></i> درباره ما</button>
+  </div>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+// آدرس Worker بعد از دیپلوی (فایل worker.js). تا وقتی خالی باشه، نظرات فعال نمیشن.
+const API_URL = '';
+
+/* ===== DATA ===== */
+const videos = [
+  {
+    id:'outlast',
+    title:'بازی اوتلست ۱ | بهترین بازی ترسناک دنیا',
+    url:'https://www.aparat.com/video/video/embed/videohash/gkcxc4t/vt/frame',
+    desc:'😨🏚️ Outlast | یه شب توی جهنم!\n\nامشب رفتیم سراغ یکی از ترسناک‌ترین بازی‌های تاریخ! 👀\nببینیم می‌تونیم از این تیمارستان سالم فرار کنیم یا نه... 💀\n\n🎬 ساخته شده توسط تیم Zerox',
+    duration:'۵ دقیقه', rating:'9.2',
+    poster:'https://cdn.imgurl.ir/uploads/o08764_Zerox_th12.png'
+  },
+  {
+    id:'nihuman',
+    title:"داستان بازی | No, I'm Not a Human",
+    url:'https://www.aparat.com/video/video/embed/videohash/itl9b8h/vt/frame',
+    desc:"😨🚪 No, I'm Not a Human | یه شب جهنمی!\n\nامشب رفتیم سراغ یکی از عجیب‌ترین بازی‌های ترسناک! 😶‍🌫️\nباید بفهمیم کی انسانه و کی نه... 👀\n\n🎬 ساخته شده توسط Zerox\n💬 تو جای من بودی به کی اعتماد می‌کردی؟",
+    duration:'۹ دقیقه', rating:'8.7',
+    poster:'https://uploadkon.ir/uploads/406920_2671129478-9827-l-3296.jpg'
+  }
+];
+
+/* ===== HELPERS ===== */
+const $ = id => document.getElementById(id);
+let heroIdx = 0, heroTimer;
+
+function cardHTML(v, i = 0){
+  return `
+  <div class="vcard" style="--d:${i*0.05}s" onclick="openVideo('${v.id}')">
+    <div class="thumb">
+      <img src="${v.poster}" alt="" loading="lazy" />
+      <span class="rate"><i class="fas fa-star"></i> ${v.rating}</span>
+      <span class="dur">${v.duration}</span>
+      <div class="play"><i class="fas fa-play"></i></div>
+    </div>
+    <div class="vmeta">
+      <div class="avatar">Z</div>
+      <div><h3>${v.title}</h3><p>ZEROX GAME STUDIOS</p></div>
+    </div>
+  </div>`;
+}
+
+/* ===== HERO ===== */
+function buildHero(){
+  $('heroDots').innerHTML = videos.map((_,i)=>`<span onclick="setHero(${i})"></span>`).join('');
+  setHero(0);
+  clearInterval(heroTimer);
+  heroTimer = setInterval(()=> setHero((heroIdx+1)%videos.length), 6000);
+}
+function setHero(i){
+  heroIdx = i;
+  const v = videos[i];
+  $('heroBg').innerHTML = `<img src="${v.poster}" alt="" />`;
+  $('heroTitle').textContent = v.title;
+  $('heroDesc').textContent = v.desc.split('\n')[0];
+  [...$('heroDots').children].forEach((d,k)=>d.classList.toggle('on',k===i));
+}
+
+/* ===== RENDER ===== */
+function renderAll(){
+  $('homeGrid').innerHTML = videos.map(cardHTML).join('');
+  $('allGrid').innerHTML  = videos.map(cardHTML).join('');
+  $('vCount').textContent = videos.length + ' داستان';
+}
+
+/* ===== AUTH & COMMENTS ===== */
+let user = JSON.parse(localStorage.getItem('zx_user') || 'null');
+let curVideo = null;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function api(path, body){
+  if(!API_URL) throw new Error('no-api');
+  const r = await fetch(API_URL + path, {
+    method: body ? 'POST' : 'GET',
+    headers: {'Content-Type':'application/json'},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const d = await r.json();
+  if(!r.ok) throw new Error(d.error || 'error');
+  return d;
+}
+function renderWho(){
+  $('who').innerHTML = user
+    ? `<div class="who"><span>وارد شدی به‌عنوان <b>${esc(user.name)}</b>${user.tg ? ' · '+esc(user.tg) : ''}</span><button class="btn-sm" onclick="logout()">خروج</button></div>`
+    : `<div class="who"><span>برای نظر دادن ثبت‌نام کن</span><button class="btn-sm" onclick="openReg()">ثبت‌نام</button></div>`;
+  $('cBtn').disabled = !user;
+  $('cText').disabled = !user;
+  $('cHint').textContent = user ? 'نظرت بعد از ثبت، توی تلگرام هم ثبت میشه' : 'برای نظر دادن ثبت‌نام کن';
+}
+function openReg(){ $('regModal').classList.add('on'); setTimeout(()=>$('rName').focus(),100); }
+function closeReg(){ $('regModal').classList.remove('on'); $('rMsg').textContent=''; }
+function logout(){ localStorage.removeItem('zx_user'); user=null; renderWho(); }
+
+async function register(e){
+  e.preventDefault();
+  const name = $('rName').value.trim();
+  const tg = $('rTg').value.trim();
+  const msg = $('rMsg'); msg.className='msg';
+  if(!name){ msg.textContent='اسمتو بنویس'; msg.classList.add('err'); return; }
+  $('rBtn').disabled = true; msg.textContent='در حال ثبت...';
+  try{
+    await api('/register', {name, tg});
+    user = {name, tg: tg ? (tg.startsWith('@') ? tg : '@'+tg) : ''};
+    localStorage.setItem('zx_user', JSON.stringify(user));
+    closeReg(); renderWho();
+  }catch(err){
+    msg.textContent = err.message==='no-api' ? 'سرور هنوز وصل نشده' : 'مشکلی پیش اومد، دوباره تلاش کن';
+    msg.classList.add('err');
+  }finally{ $('rBtn').disabled = false; }
+}
+
+async function loadComments(id){
+  $('cList').innerHTML = '';
+  $('cCount').textContent = '۰';
+  if(!API_URL){
+    $('cList').innerHTML = '<div class="note">نظرات بعد از وصل شدن سرور فعال میشن</div>';
+    return;
+  }
+  try{
+    const list = await api('/comments?video='+encodeURIComponent(id));
+    $('cCount').textContent = list.length;
+    $('cList').innerHTML = list.length ? list.slice().reverse().map(c=>`
+      <div class="c">
+        <div class="top"><div class="av">${esc((c.name||'?').charAt(0))}</div>
+          <b>${esc(c.name)}</b>${c.tg?`<small>${esc(c.tg)}</small>`:''}</div>
+        <p>${esc(c.text)}</p>
+      </div>`).join('') : '<div class="note">هنوز نظری نیست. اولین نفر باش!</div>';
+  }catch{
+    $('cList').innerHTML = '<div class="note">نظرات الان لود نشد</div>';
+  }
+}
+async function postComment(e){
+  e.preventDefault();
+  const text = $('cText').value.trim();
+  if(!user || !text || !curVideo) return;
+  $('cBtn').disabled = true;
+  try{
+    await api('/comment', {video: curVideo.id, name: user.name, tg: user.tg, text});
+    $('cText').value=''; $('cHint').textContent='نظرت ثبت شد ✔';
+    loadComments(curVideo.id);
+  }catch(err){
+    $('cHint').textContent = err.message==='no-api' ? 'سرور وصل نیست' : 'ثبت نشد، دوباره امتحان کن';
+  }finally{ $('cBtn').disabled = !user; }
+}
+
+/* ===== WATCH ===== */
+function openVideo(id){
+  const v = videos.find(x=>x.id===id);
+  if(!v) return;
+  $('frame').src = v.url;
+  $('wTitle').textContent = v.title;
+  $('wDur').textContent = v.duration;
+  $('wRate').textContent = v.rating;
+  $('wDesc').textContent = v.desc;
+  $('wDesc').classList.remove('open');
+  curVideo = v; renderWho(); loadComments(v.id);
+  $('wMore').textContent = 'نمایش بیشتر';
+  const rel = videos.filter(x=>x.id!==id);
+  $('related').innerHTML = rel.length
+    ? rel.map(r=>`
+      <div class="mini" onclick="openVideo('${r.id}')">
+        <img src="${r.poster}" alt="" />
+        <div><b>${r.title}</b><small>${r.duration}</small></div>
+      </div>`).join('')
+    : '<p style="color:var(--muted)">ویدیوی دیگه‌ای نیست.</p>';
+  go('watch');
+}
+function toggleDesc(){
+  const open = $('wDesc').classList.toggle('open');
+  $('wMore').textContent = open ? 'نمایش کمتر' : 'نمایش بیشتر';
+}
+
+/* ===== SEARCH ===== */
+function runSearch(q){
+  q = q.trim().toLowerCase();
+  const box = $('sResults');
+  if(!q){ box.innerHTML = `<div class="empty"><i class="fas fa-compass"></i>یه چیزی تایپ کن</div>`; return; }
+  const res = videos.filter(v => (v.title + v.desc).toLowerCase().includes(q));
+  box.innerHTML = res.length
+    ? res.map(cardHTML).join('')
+    : `<div class="empty"><i class="fas fa-face-frown"></i>چیزی پیدا نشد</div>`;
+}
+
+/* ===== NAV ===== */
+function go(p){
+  document.querySelectorAll('.page').forEach(s=>s.classList.remove('on'));
+  $(p==='watch' ? 'page-watch' : 'page-'+p).classList.add('on');
+  document.querySelectorAll('nav button, .panel button').forEach(b=>b.classList.toggle('on', b.dataset.p===p));
+  if(p!=='watch') $('frame').src = '';
+  if(p==='search') setTimeout(()=>$('q').focus(), 300);
+  drawer(false);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function drawer(on){ $('drawer').classList.toggle('on', on); }
+
+/* ===== THEME ===== */
+function toggleTheme(){
+  const light = document.documentElement.dataset.theme !== 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  document.body.style.background = '';
+}
+
+/* ===== INIT ===== */
+renderAll();
+renderWho();
+runSearch('');
+buildHero();
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ drawer(false); closeReg(); if($('page-watch').classList.contains('on')) go('videos'); }
+});
+</script>
 </body>
 </html>

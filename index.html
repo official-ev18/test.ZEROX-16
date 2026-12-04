@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Zerox Game Studios</title>
-  <meta name="description" content="The Zerox Game Studios is an independent game studio. Home of SilentGears.">
+  <title>The Zerox Game Studios | Independent Game Studio</title>
+  <meta name="description" content="The Zerox Game Studios is an independent game studio making atmospheric, story-first games. Discover SilentGears, meet the team and follow our updates.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="sS6EVdHtXg_rUUtXBdgzjj_XTiLnpVDBhHhpgO33C8M" />
+  <link rel="canonical" href="https://official-ev18.github.io/zerox_studio_game/">
   <meta name="theme-color" content="#101215">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Zerox Game Studios">
@@ -57,7 +60,6 @@
     ::selection { background: var(--text); color: var(--bg); }
     :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
-    /* ---------- HEADER ---------- */
     header.site-header {
       position: sticky;
       top: 0;
@@ -143,10 +145,8 @@
     .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .menu-btn[aria-expanded="true"] span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
 
-    /* ---------- SHARED ---------- */
     section { padding: 96px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 68px; }
 
-    /* soft fade-in on scroll (stays visible without JS) */
     .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--d, 0s); }
     .js .reveal.in { opacity: 1; transform: none; }
 
@@ -214,9 +214,6 @@
     .specs span:first-child { color: var(--dim); }
     .specs span:last-child { text-align: right; }
 
-    /* =====================================================
-       HOME PAGE
-       ===================================================== */
     .hero {
       position: relative;
       border-bottom: 1px solid var(--border);
@@ -375,7 +372,6 @@
     .gallery figure:hover .zoom-hint, .gallery figure:focus-visible .zoom-hint { opacity: 1; transform: none; }
     @media (hover: none) { .zoom-hint { opacity: 1; transform: none; } }
 
-    /* Steam-style home: featured spotlight + game rows */
     .tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .tags span { font-size: .75rem; padding: 4px 10px; background: rgba(236,237,235,.08); color: var(--muted); }
     .spotlight { display: grid; grid-template-columns: 1fr 340px; border: 1px solid var(--border); background: var(--surface); }
@@ -433,7 +429,6 @@
     .game-row .side .go { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-size: .8rem; font-weight: 500; opacity: .6; transition: opacity .25s, transform .25s; }
     .game-row:hover .side .go { opacity: 1; transform: translateX(3px); }
 
-    /* contact links */
     .contact-row { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); }
     .contact-row a {
       display: flex;
@@ -476,14 +471,10 @@
     .contact-row a:hover .icon { background: var(--bg); color: var(--text); border-color: var(--bg); }
     .contact-row a:hover .arrow { background: var(--bg); color: var(--text); border-color: var(--bg); transform: translate(3px, -3px); }
 
-    /* =====================================================
-       SILENTGEARS PAGE (route: #silentgears)
-       ===================================================== */
     .crumb { padding: 22px 0 0; font-size: .85rem; color: var(--dim); }
     .crumb a { color: var(--muted); border-bottom: 1px solid var(--border); }
     .crumb a:hover { color: var(--text); border-color: var(--text); }
 
-    /* ===== SilentGears store page (Steam-style layout, site colors) ===== */
     .sg-hero { position: relative; height: 440px; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--surface); }
     .sg-hero-bg { position: absolute; inset: 0; background: url('https://cdn.imgurl.ir/uploads/k51183_Negar_1788164380627.jpg') center 30% / cover no-repeat; opacity: .45; filter: saturate(.7); }
     .sg-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,18,21,.15) 0%, rgba(16,18,21,.6) 55%, var(--bg) 100%); }
@@ -580,7 +571,6 @@
     }
     .cta p { color: var(--muted); }
 
-    /* ---------- IMAGE VIEWER ---------- */
     .lb { position: fixed; inset: 0; z-index: 100; background: rgba(10,12,14,.96); display: flex; flex-direction: column; }
     .lb-bar { height: 60px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid var(--border); }
     .lb-count { font-size: .85rem; color: var(--muted); }
@@ -618,7 +608,6 @@
     .lb-nav.prev { left: 16px; }
     .lb-nav.next { right: 16px; }
 
-    /* ===== SilentGears community / comments ===== */
     .sg-bar-plain { border-bottom: 0; padding-bottom: 0; margin-bottom: 18px; }
     .sg-community { border-top: 1px solid var(--border); padding: 40px 0 72px; }
     .sg-community-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
@@ -662,7 +651,6 @@
     .cmt-open p { color: var(--muted); font-size: .95rem; }
     .cmt-open .btn { gap: 10px; }
 
-    /* ===== Comment modal ===== */
     .modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; }
     .modal[hidden] { display: none; }
     .modal-backdrop { position: absolute; inset: 0; background: rgba(5,6,8,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: modalFade .25s ease both; }
@@ -708,7 +696,6 @@
       .modal-head h3 { font-size: 2rem; }
     }
 
-    /* ===== Team page ===== */
     .team-hero { position: relative; padding: 64px 0 52px; border-bottom: 1px solid var(--border); background: radial-gradient(900px 320px at 50% -30%, #1f242b, var(--bg) 72%); overflow: hidden; }
     .team-hero .sg-crumb { position: static; padding: 0; margin-bottom: 26px; }
     .team-hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.2rem, 8vw, 5.6rem); line-height: .92; letter-spacing: .02em; text-transform: uppercase; }
@@ -741,7 +728,23 @@
     @media (max-width: 860px) { .team-grid { grid-template-columns: 1fr; } }
     @media (max-width: 480px) { .pcard-name { font-size: 2.1rem; } .pcard-body { padding: 50px 22px 24px; } }
 
-    /* ---------- FOOTER ---------- */
+    .rn-hero { background-image: linear-gradient(180deg, rgba(16,18,21,.2) 0%, rgba(16,18,21,.7) 60%, var(--bg) 100%), url('https://i.ibb.co/xZQnrcV/Negar-1796411962387.png'); background-size: cover; background-position: center; }
+    .rn-hero .sg-hero-bg { display: none; }
+    .rn-tagline { font-family: var(--font-display); font-size: clamp(1.6rem, 3.4vw, 2.3rem); letter-spacing: .04em; text-transform: uppercase; color: var(--text); margin-top: 14px; }
+    .rn-cover { width: 100%; display: block; border: 1px solid var(--border); aspect-ratio: 16 / 9; object-fit: cover; }
+    .rn-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .rn-feats div { background: var(--surface); border: 1px solid var(--border); padding: 18px 20px; transition: border-color .25s, transform .25s; }
+    .rn-feats div:hover { border-color: rgba(236,237,235,.4); transform: translateY(-2px); }
+    .rn-feats b { display: block; font-weight: 600; margin-bottom: 6px; }
+    .rn-feats p { color: var(--muted); font-size: .9rem; }
+    .rn-quote { margin: 36px 0 0; padding: 36px 28px; text-align: center; border: 1px solid var(--border); background: radial-gradient(600px 180px at 50% 0%, rgba(236,237,235,.07), transparent 70%), var(--surface); }
+    .rn-quote p { color: var(--muted); font-size: 1rem; }
+    .rn-quote h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: .02em; text-transform: uppercase; margin-top: 10px; line-height: 1; }
+    .rn-setting { font-size: 1.05rem; color: var(--muted); line-height: 1.8; max-width: 760px; }
+    .rn-setting p + p { margin-top: 14px; }
+    .rn-setting .em { color: var(--text); }
+    @media (max-width: 640px) { .rn-feats { grid-template-columns: 1fr; } }
+
     footer { padding: 36px 0; }
     .footer-inner {
       display: flex;
@@ -759,7 +762,6 @@
     .credit a { color: inherit; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
     .credit a:hover { color: var(--muted); border-color: var(--dim); }
 
-    /* ---------- RESPONSIVE ---------- */
     @media (max-width: 960px) {
       .feature { grid-template-columns: 1fr; }
       .spotlight, .store-grid { grid-template-columns: minmax(0, 1fr); }
@@ -850,6 +852,77 @@
       .js .reveal { opacity: 1; transform: none; }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://official-ev18.github.io/zerox_studio_game/#website",
+        "url": "https://official-ev18.github.io/zerox_studio_game/",
+        "name": "The Zerox Game Studios",
+        "alternateName": [
+          "ZEROX Game Studios",
+          "Zerox Studios",
+          "ZEROX"
+        ],
+        "description": "Official website of The Zerox Game Studios, an independent game studio.",
+        "publisher": {
+          "@id": "https://official-ev18.github.io/zerox_studio_game/#org"
+        },
+        "inLanguage": [
+          "en",
+          "fa"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://official-ev18.github.io/zerox_studio_game/#org",
+        "name": "The Zerox Game Studios",
+        "url": "https://official-ev18.github.io/zerox_studio_game/",
+        "logo": "https://i.ibb.co/HLZZW09r/Negar-1789379626960.png",
+        "founder": [
+          {
+            "@type": "Person",
+            "name": "Mohammad Hossein EV18",
+            "jobTitle": "Co-Founder, Lead Artist & Creative Director"
+          },
+          {
+            "@type": "Person",
+            "name": "Mehdi",
+            "jobTitle": "Co-Founder, Lead Programmer & Game Developer"
+          }
+        ],
+        "sameAs": [
+          "https://www.youtube.com/@Zerox_game_studios",
+          "https://t.me/ZEROX_GAME_STUDIOS"
+        ],
+        "alternateName": [
+          "ZEROX Game Studios",
+          "Zerox Studios"
+        ]
+      },
+      {
+        "@type": "VideoGame",
+        "name": "SilentGears",
+        "url": "https://official-ev18.github.io/zerox_studio_game/#silentgears",
+        "gamePlatform": "PC",
+        "genre": [
+          "Atmospheric",
+          "Exploration"
+        ],
+        "description": "An atmospheric exploration game set in a world of old machinery, tangled wires and dead trees.",
+        "developer": {
+          "@id": "https://official-ev18.github.io/zerox_studio_game/#org"
+        },
+        "publisher": {
+          "@id": "https://official-ev18.github.io/zerox_studio_game/#org"
+        },
+        "image": "https://i.ibb.co/LzgK8CXk/preview-1200x630.png"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -875,7 +948,6 @@
 
   <main>
 
-    <!-- ===================== HOME PAGE ===================== -->
     <div id="home">
 
       <div class="hero">
@@ -899,6 +971,17 @@
             <h2>Featured &amp; Recommended</h2>
             <a href="https://www.youtube.com/@ZEROXGAMESTUDIOS" target="_blank" rel="noopener">Watch trailers on YouTube</a>
           </div>
+          <div class="spotlight rn-spot">
+            <a class="spot-main" href="#rightnow" aria-label="RIGHT NOW"><img src="https://i.ibb.co/xZQnrcV/Negar-1796411962387.png" alt="RIGHT NOW cover art"></a>
+            <div class="spot-side">
+              <h3>RIGHT NOW</h3>
+              <p class="spot-desc">Some doors should never be opened. A psychological horror experience set in an old apartment building at 3 AM.</p>
+              <div class="tags"><span>Psychological Horror</span><span>First-Person</span><span>Mystery</span></div>
+              <div class="spot-foot"><span class="chip">Coming soon</span><a href="#rightnow" class="price">View game</a></div>
+            </div>
+          </div>
+
+          <div style="height:24px"></div>
           <div class="spotlight">
             <a class="spot-main" href="#silentgears" aria-label="SilentGears"><img src="https://cdn.imgurl.ir/uploads/k51183_Negar_1788164380627.jpg" alt="SilentGears key art"></a>
             <div class="spot-side">
@@ -912,6 +995,18 @@
 
           <div class="section-title" style="margin-top:40px;"><h2>All games</h2></div>
           <div class="game-list">
+            <a class="game-row" href="#rightnow">
+              <div class="cap"><img src="https://i.ibb.co/xZQnrcV/Negar-1796411962387.png" alt="RIGHT NOW"></div>
+              <div>
+                <h3>RIGHT NOW</h3>
+                <p class="meta">Psychological horror &middot; First person &middot; PC</p>
+                <div class="tags"><span>Psychological Horror</span><span>Mystery</span><span>Exploration</span></div>
+              </div>
+              <div class="side">
+                <span class="chip">Coming soon</span>
+                <span class="go">View game <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </a>
             <a class="game-row" href="#silentgears">
               <div class="cap"><img src="https://cdn.imgurl.ir/uploads/k51183_Negar_1788164380627.jpg" alt="SilentGears"></div>
               <div>
@@ -975,7 +1070,118 @@
       </section>
     </div>
 
-    <!-- ===================== SILENTGEARS PAGE ===================== -->
+    <div id="rightnow" hidden>
+      <div class="sg-hero rn-hero">
+        <div class="sg-crumb"><a href="#">Home</a> / <a href="#games">All games</a> / RIGHT NOW</div>
+        <div class="sg-hero-inner">
+          <h1>RIGHT NOW</h1>
+          <p>Some doors should never be opened.</p>
+        </div>
+      </div>
+
+      <div class="wrap sg-body">
+        <div>
+          <div class="sg-bar"><span>Overview</span><span>Psychological Horror</span></div>
+          <img class="rn-cover" src="https://i.ibb.co/xZQnrcV/Negar-1796411962387.png" alt="RIGHT NOW cover art">
+          <div class="sg-about">
+            <div class="sg-bar"><span>About the game</span></div>
+            <div class="rn-setting">
+              <p>It’s 3 AM.</p>
+              <p>Jack, a 30-year-old programmer living alone in an old apartment building, finds himself caught in a series of unsettling events.</p>
+              <p>Strange noises echo through the corridors. Familiar rooms begin to feel unfamiliar. Neighbors seem to know more than they reveal, and the building holds secrets that refuse to stay buried.</p>
+              <p>As Jack explores the apartment and its surroundings, he begins to question everything around him.</p>
+              <p class="em">But some questions are better left unanswered.</p>
+            </div>
+          </div>
+
+          <div class="sg-about">
+            <div class="sg-bar"><span>Game features</span></div>
+            <div class="rn-feats">
+              <div><b>First-Person Experience</b><p>Explore the world directly through Jack’s perspective.</p></div>
+              <div><b>Psychological Horror</b><p>Experience tension, uncertainty, and disturbing situations.</p></div>
+              <div><b>Environmental Storytelling</b><p>Discover details about the apartment and its inhabitants through exploration.</p></div>
+              <div><b>Unpredictable Environments</b><p>Familiar spaces may not remain the same.</p></div>
+              <div><b>Puzzles &amp; Exploration</b><p>Search for clues, solve puzzles, and uncover hidden paths.</p></div>
+              <div><b>Meaningful Choices</b><p>Your decisions can influence how events unfold.</p></div>
+              <div><b>Atmospheric Sound Design</b><p>Original music and environmental audio designed to build tension.</p></div>
+            </div>
+          </div>
+
+          <div class="sg-about">
+            <div class="sg-bar"><span>The setting</span></div>
+            <div class="rn-setting">
+              <p>An old apartment building. A quiet hallway. Strange neighbors. And a night that doesn’t seem to end.</p>
+              <p>Every room has a story. Every sound might mean something.</p>
+              <p class="em">Pay attention. Nothing is necessarily what it seems.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sg-side">
+          <img class="sg-capsule" src="https://i.ibb.co/xZQnrcV/Negar-1796411962387.png" alt="RIGHT NOW">
+          <div class="sg-buy">
+            <span class="chip">Coming soon</span>
+            <p>Follow ZEROX Game Studios to get the first news, trailers and the release date.</p>
+            <a href="https://t.me/ZEROX_GAME_STUDIOS" target="_blank" rel="noopener" class="btn btn-primary">Follow on Telegram <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            <a href="https://www.youtube.com/@Zerox_game_studios" target="_blank" rel="noopener" class="btn btn-outline">Watch on YouTube <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </div>
+          <ul class="sg-info">
+            <li><span>Title</span><span>RIGHT NOW</span></li>
+            <li><span>Developer</span><span>ZEROX Game Studios</span></li>
+            <li><span>Genre</span><span>Psychological Horror</span></li>
+            <li><span>Perspective</span><span>First-Person</span></li>
+            <li><span>Dimension</span><span>3D</span></li>
+            <li><span>Platform</span><span>Windows PC</span></li>
+            <li><span>Engine</span><span>Unity</span></li>
+            <li><span>Language</span><span>To be announced</span></li>
+            <li><span>Release date</span><span>To be announced</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <div class="rn-quote">
+          <p>A message from ZEROX</p>
+          <p style="margin-top:14px;">RIGHT NOW is an independent psychological horror project developed by ZEROX Game Studios. Our goal is to create an unsettling experience built around atmosphere, exploration, mystery, and psychological tension.</p>
+          <h3>Create beyond limits.</h3>
+        </div>
+      </div>
+      <section class="sg-community">
+        <div class="wrap">
+          <div class="sg-bar sg-bar-plain"><span>Comments</span><span id="cmtCount2">0 comments</span></div>
+          <div class="sg-community-grid">
+            <div>
+              <form class="cmt-form" id="cmtForm2" autocomplete="off">
+                <label for="cmtName2">Name</label>
+                <input id="cmtName2" maxlength="40" placeholder="Your name" required>
+                <label for="cmtText2">Comment</label>
+                <textarea id="cmtText2" maxlength="500" placeholder="Share your thoughts..." required></textarea>
+                <div class="row">
+                  <small>Commenting is not active yet.</small>
+                  <button type="submit" class="btn btn-primary">Post comment</button>
+                </div>
+              </form>
+              <div class="cmt-list" id="cmtList2">
+                <div class="cmt-empty" id="cmtEmpty2">No comments yet. Be the first to write one.</div>
+              </div>
+            </div>
+            <aside class="cmt-side">
+              <div class="cmt-box">
+                <h4>Community</h4>
+                <ul>
+                  <li><span>Followers on Telegram</span><span>Follow</span></li>
+                  <li><span>Trailers on YouTube</span><span>Watch</span></li>
+                  <li><span>Latest news</span><span>Telegram</span></li>
+                </ul>
+              </div>
+              <a href="https://t.me/ZEROX_GAME_STUDIOS" target="_blank" rel="noopener" class="btn btn-outline">Join the community <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
     <div id="teampage" hidden>
       <header class="team-hero">
         <div class="wrap">
@@ -1105,7 +1311,7 @@
                 <label for="cmtName">Name</label>
                 <input id="cmtName" maxlength="40" placeholder="Your name" required>
                 <label for="cmtText">Comment</label>
-                <textarea id="cmtText" maxlength="500" placeholder="Share your thoughts about SilentGears..." required></textarea>
+                <textarea id="cmtText" maxlength="500" placeholder="Share your thoughts..." required></textarea>
                 <div class="row">
                   <small>Commenting is not active yet.</small>
                   <button type="submit" class="btn btn-primary">Post comment</button>
@@ -1129,6 +1335,7 @@
           </div>
         </div>
       </section>
+
     </div>
 
   </main>
@@ -1155,6 +1362,7 @@
     <div class="modal-box">
       <button type="button" class="modal-x" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       <div class="modal-head">
+        <div class="modal-icon"><i class="fa-solid fa-hammer"></i></div>
         <h3 id="postTitle">Under construction</h3>
       </div>
       <p class="modal-text">The site is currently being built. Comments will be enabled soon. Thanks for your patience.</p>
@@ -1202,20 +1410,21 @@
     const home = document.getElementById('home');
     const game = document.getElementById('silentgears');
     const teamPage = document.getElementById('teampage');
+    const rightPage = document.getElementById('rightnow');
 
-    // Hash router: #silentgears shows the game page, anything else shows the home page
     function route() {
       const h = location.hash.slice(1);
-      if (h === 'silentgears' || h === 'team') {
+      if (h === 'silentgears' || h === 'team' || h === 'rightnow') {
         home.hidden = true;
         game.hidden = h !== 'silentgears';
         teamPage.hidden = h !== 'team';
+        rightPage.hidden = h !== 'rightnow';
         window.scrollTo({ top: 0, behavior: 'instant' });
       } else {
         game.hidden = true;
         teamPage.hidden = true;
+        rightPage.hidden = true;
         home.hidden = false;
-        // wait one frame so the home page is laid out before scrolling
         requestAnimationFrame(() => {
           const target = h && document.getElementById(h);
           if (target) target.scrollIntoView({ behavior: 'smooth' });
@@ -1227,7 +1436,6 @@
     window.addEventListener('hashchange', route);
     route();
 
-    // Soft fade-in on scroll. Content stays visible if IntersectionObserver is unavailable.
     document.querySelectorAll('.section-title, .feature, .card, .spotlight, .game-row, .value, .about-grid > div:first-child, .contact-row, .features > *, .specs, .cta').forEach((el, i) => {
       if (!el.classList.contains('reveal')) el.classList.add('reveal');
     });
@@ -1242,7 +1450,6 @@
           const el = e.target;
           el.classList.add('in');
           io.unobserve(el);
-          // hand control back to the element's own hover transitions once the fade-in is done
           setTimeout(() => el.classList.remove('reveal', 'in'), 1300);
         });
       }, { threshold: .1 });
@@ -1251,7 +1458,6 @@
       items.forEach(el => el.classList.add('in'));
     }
 
-    // Highlight the current section in the nav
     const links = [...nav.querySelectorAll('a')];
     if ('IntersectionObserver' in window) {
       const spy = new IntersectionObserver(entries => {
@@ -1262,7 +1468,6 @@
       links.filter(a => a.getAttribute('href').startsWith('#')).forEach(a => { const s = document.getElementById(a.getAttribute('href').slice(1)); if (s) spy.observe(s); });
     }
 
-    // Screenshot viewer: zoom (buttons, wheel, double-click, pinch), drag to pan, arrows and keyboard
     (function () {
       const shots = [...document.querySelectorAll('.media-thumb')];
       const main = document.getElementById('mediaMain');
@@ -1384,7 +1589,6 @@
       const up = e => { pts.delete(e.pointerId); if (!pts.size) stage.classList.remove('grab'); };
       stage.addEventListener('pointerup', up);
       stage.addEventListener('pointercancel', up);
-      // tap on the dark area around the image closes the viewer
       stage.addEventListener('click', e => {
         const r = img.getBoundingClientRect();
         const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
@@ -1401,24 +1605,10 @@
       });
       img.addEventListener('load', apply);
     })();
-
-    // SilentGears comments: kept in memory for this visit only (no backend)
-    (function () {
-      const form = document.getElementById('cmtForm');
-      if (!form) return;
-      const list = document.getElementById('cmtList');
-      const empty = document.getElementById('cmtEmpty');
-      const count = document.getElementById('cmtCount');
-      const name = document.getElementById('cmtName');
-      const text = document.getElementById('cmtText');
-      let total = 0;
-    })();
-
-    // Confirmation modal after a comment is sent (no page jump)
     (function () {
       const modal = document.getElementById('postModal');
-      const form = document.getElementById('cmtForm');
-      if (!modal || !form) return;
+      const forms = [...document.querySelectorAll('.cmt-form')];
+      if (!modal || !forms.length) return;
       let savedY = 0;
       function close() {
         modal.hidden = true;
@@ -1433,12 +1623,11 @@
       }
       modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', close));
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
-      form.addEventListener('submit', e => {
+      forms.forEach(form => form.addEventListener('submit', e => {
         e.preventDefault();
-        e.stopImmediatePropagation();
         form.reset();
         open();
-      });
+      }));
     })();
   </script>
 </body>

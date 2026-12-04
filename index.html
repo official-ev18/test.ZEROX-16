@@ -851,6 +851,24 @@
       * { transition: none !important; }
       .js .reveal { opacity: 1; transform: none; }
     }
+      .rn-spot .spot-main { aspect-ratio: 2.15 / 1; min-height: 0; }
+    .rn-spot .spot-main img { position: absolute; inset: 0; }
+    a.game-row[href="#rightnow"] { grid-template-columns: 300px minmax(0, 1fr) auto; }
+    a.game-row[href="#rightnow"] .cap { width: 300px; aspect-ratio: 2.15 / 1; }
+    .rn-cover { aspect-ratio: 2.15 / 1; }
+    @media (max-width: 640px) {
+      a.game-row[href="#rightnow"] { grid-template-columns: 150px minmax(0, 1fr); }
+      a.game-row[href="#rightnow"] .cap { width: 150px; }
+    }
+      .spotlight:not(.rn-spot) .spot-main { aspect-ratio: 2.15 / 1; min-height: 0; }
+    .spotlight:not(.rn-spot) .spot-main img { position: absolute; inset: 0; }
+    a.game-row[href="#silentgears"] { grid-template-columns: 300px minmax(0, 1fr) auto; }
+    a.game-row[href="#silentgears"] .cap { width: 300px; aspect-ratio: 2.15 / 1; }
+    #silentgears .sg-capsule { aspect-ratio: 2.15 / 1; }
+    @media (max-width: 640px) {
+      a.game-row[href="#silentgears"] { grid-template-columns: 150px minmax(0, 1fr); }
+      a.game-row[href="#silentgears"] .cap { width: 150px; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -977,7 +995,7 @@
               <h3>RIGHT NOW</h3>
               <p class="spot-desc">Some doors should never be opened. A psychological horror experience set in an old apartment building at 3 AM.</p>
               <div class="tags"><span>Psychological Horror</span><span>First-Person</span><span>Mystery</span></div>
-              <div class="spot-foot"><span class="chip">Coming soon</span><a href="#rightnow" class="price">View game</a></div>
+              <div class="spot-foot"><span class="chip">In development</span><a href="#rightnow" class="price">View game</a></div>
             </div>
           </div>
 
@@ -1003,7 +1021,7 @@
                 <div class="tags"><span>Psychological Horror</span><span>Mystery</span><span>Exploration</span></div>
               </div>
               <div class="side">
-                <span class="chip">Coming soon</span>
+                <span class="chip">In development</span>
                 <span class="go">View game <i class="fa-solid fa-arrow-right"></i></span>
               </div>
             </a>
@@ -1120,7 +1138,7 @@
         <aside class="sg-side">
           <img class="sg-capsule" src="https://i.postimg.cc/GhrckbdV/IMG-20261205-023310.jpg" alt="RIGHT NOW">
           <div class="sg-buy">
-            <span class="chip">Coming soon</span>
+            <span class="chip">In development</span>
             <p>Follow ZEROX Game Studios to get the first news, trailers and the release date.</p>
             <a href="https://t.me/ZEROX_GAME_STUDIOS" target="_blank" rel="noopener" class="btn btn-primary">Follow on Telegram <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
             <a href="https://www.youtube.com/@Zerox_game_studios" target="_blank" rel="noopener" class="btn btn-outline">Watch on YouTube <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
@@ -1128,6 +1146,7 @@
           <ul class="sg-info">
             <li><span>Title</span><span>RIGHT NOW</span></li>
             <li><span>Developer</span><span>ZEROX Game Studios</span></li>
+            <li><span>Writer</span><span>Mohammad Hossein EV18</span></li>
             <li><span>Genre</span><span>Psychological Horror</span></li>
             <li><span>Perspective</span><span>First-Person</span></li>
             <li><span>Dimension</span><span>3D</span></li>

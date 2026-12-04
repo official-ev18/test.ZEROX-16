@@ -869,6 +869,9 @@
       a.game-row[href="#silentgears"] { grid-template-columns: 150px minmax(0, 1fr); }
       a.game-row[href="#silentgears"] .cap { width: 150px; }
     }
+      #games .spotlight, #games .game-list { max-width: 460px; }
+    #games .game-list { gap: 10px; }
+      img { -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
   </style>
   <script type="application/ld+json">
   {
@@ -1647,6 +1650,11 @@
         form.reset();
         open();
       }));
+    })();
+    (function () {
+      document.querySelectorAll('img').forEach(img => img.setAttribute('draggable', 'false'));
+      document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+      document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
     })();
   </script>
 </body>
